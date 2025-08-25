@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Asmita</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Twemoji Library -->
+    <script src="https://unpkg.com/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Confetti -->
+        <div class="confetti">
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+        </div>
+
+        <!-- Balloons -->
+        <div class="balloons">
+            <div class="balloon balloon-1">
+                <div class="balloon-body"></div>
+                <div class="balloon-string"></div>
+            </div>
+            <div class="balloon balloon-2">
+                <div class="balloon-body"></div>
+                <div class="balloon-string"></div>
+            </div>
+            <div class="balloon balloon-3">
+                <div class="balloon-body"></div>
+                <div class="balloon-string"></div>
+            </div>
+            <div class="balloon balloon-4">
+                <div class="balloon-body"></div>
+                <div class="balloon-string"></div>
+            </div>
+            <div class="balloon balloon-5">
+                <div class="balloon-body"></div>
+                <div class="balloon-string"></div>
+            </div>
+        </div>
+
+        <!-- Main Birthday Message -->
+        <div class="birthday-message">
+            <h1 class="happy">Happy</h1>
+            <h1 class="birthday">Birthday! Asmi❤️❤️❤️</h1>
+            <div class="cake">
+                <div class="cake-base"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-top"></div>
+                <div class="candle candle-1">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle candle-2">
+                    <div class="flame"></div>
+                </div>
+                <div class="candle candle-3">
+                    <div class="flame"></div>
+                </div>
+            </div>
+            <p class="wish">🎉 Wishing you a day filled with happiness and joy! 🎉</p>
+        </div>
+
+        <!-- Floating Hearts -->
+        <div class="hearts">
+            <div class="heart heart-1">❤️</div>
+            <div class="heart heart-2">💖</div>
+            <div class="heart heart-3">💕</div>
+            <div class="heart heart-4">💗</div>
+            <div class="heart heart-5">💝</div>
+        </div>
+
+        <!-- Floating Birthday Emojis -->
+        <div class="birthday-emojis">
+            <div class="emoji emoji-1">🎂</div>
+            <div class="emoji emoji-2">🎈</div>
+            <div class="emoji emoji-3">🎁</div>
+            <div class="emoji emoji-4">🎊</div>
+            <div class="emoji emoji-5">🥳</div>
+            <div class="emoji emoji-6">🌟</div>
+            <div class="emoji emoji-7">✨</div>
+            <div class="emoji emoji-8">🎵</div>
+        </div>
+
+        <!-- Celebration Emojis -->
+        <div class="celebration-emojis">
+            <div class="celebration-emoji celebration-1">🎉</div>
+            <div class="celebration-emoji celebration-2">🎊</div>
+            <div class="celebration-emoji celebration-3">🎈</div>
+            <div class="celebration-emoji celebration-4">🎁</div>
+            <div class="celebration-emoji celebration-5">🍰</div>
+            <div class="celebration-emoji celebration-6">🥂</div>
+        </div>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <div class="music-controls">
+                <button id="playPauseBtn" class="control-btn">🎵</button>
+                <div class="song-info">
+                    <div class="song-title">Bar Bar Din Ye Aaye</div>
+                    <div class="song-subtitle">Happy Birthday Song</div>
+                </div>
+                <button id="volumeBtn" class="control-btn">🔊</button>
+            </div>
+            <div class="music-visualizer">
+                <div class="bar bar1"></div>
+                <div class="bar bar2"></div>
+                <div class="bar bar3"></div>
+                <div class="bar bar4"></div>
+                <div class="bar bar5"></div>
+            </div>
+        </div>
+
+        <!-- Hidden Audio Element -->
+        <audio id="birthdaySong" loop>
+            <source src="./Baar Baar Din Ye Aaye Happy Birthday To You Farz 320 Kbps.mp3" type="audio/mp3">
+            <!-- Fallback: You can replace this with actual "Bar Bar Din Ye Aaye" audio file -->
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <script>
+        // Initialize Twemoji to render all emojis as images
+        twemoji.parse(document.body);
+        
+        // Music Player Functionality
+        const audio = document.getElementById('birthdaySong');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const volumeBtn = document.getElementById('volumeBtn');
+        let isPlaying = false;
+        let isMuted = false;
+
+        // Play/Pause functionality
+        playPauseBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                audio.pause();
+                playPauseBtn.textContent = '🎵';
+                stopVisualizer();
+            } else {
+                audio.play().catch(e => console.log('Audio play failed:', e));
+                playPauseBtn.textContent = '⏸️';
+                startVisualizer();
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Volume toggle
+        volumeBtn.addEventListener('click', function() {
+            if (isMuted) {
+                audio.muted = false;
+                volumeBtn.textContent = '🔊';
+            } else {
+                audio.muted = true;
+                volumeBtn.textContent = '🔇';
+            }
+            isMuted = !isMuted;
+        });
+
+        // Music visualizer animation
+        let visualizerInterval;
+        
+        function startVisualizer() {
+            const bars = document.querySelectorAll('.bar');
+            visualizerInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    const height = Math.random() * 30 + 10;
+                    bar.style.height = height + 'px';
+                });
+            }, 200);
+        }
+
+        function stopVisualizer() {
+            clearInterval(visualizerInterval);
+            const bars = document.querySelectorAll('.bar');
+            bars.forEach(bar => {
+                bar.style.height = '10px';
+            });
+        }
+
+        // Add some interactive emoji effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to emojis
+            const emojis = document.querySelectorAll('.emoji, .heart, .celebration-emoji');
+            emojis.forEach(emoji => {
+                emoji.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.5) rotate(360deg)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 500);
+                });
+            });
+
+            // Auto-start music after 2 seconds (with user gesture requirement)
+            setTimeout(() => {
+                const startMusicBtn = document.createElement('button');
+                startMusicBtn.textContent = '🎶 Start Birthday Music';
+                startMusicBtn.className = 'start-music-btn';
+                startMusicBtn.onclick = function() {
+                    playPauseBtn.click();
+                    this.remove();
+                };
+                document.body.appendChild(startMusicBtn);
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
